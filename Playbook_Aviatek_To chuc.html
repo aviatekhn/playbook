@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playbook tổ chức — Aviatek</title>
+<style>
+  :root{
+    --bg:#F5F7FA;
+    --card:#FFFFFF;
+    --ink:#000647;
+    --ink-soft:#4A4E6E;
+    --ink-faint:#9498B5;
+    --line:#E4E8F0;
+    --line-strong:#D2D8E8;
+
+    --navy:#000647; --navy-bg:#E8E9F3; --navy-tx:#000647;
+    --blue-deep:#0028D4; --blue-deep-bg:#E5E9FC; --blue-deep-tx:#0028D4;
+    --blue-mid:#005DE4; --blue-mid-bg:#E5F0FD; --blue-mid-tx:#00489E;
+    --cyan:#01ACF7; --cyan-bg:#E3F6FE; --cyan-tx:#03739E;
+    --cyan-light:#00D5FD; --cyan-light-bg:#E1FAFF; --cyan-light-tx:#03879E;
+
+    --amber:#9A6A12; --amber-bg:#FBF1DD;
+    --coral:#A14528; --coral-bg:#FBEAE3;
+    --teal:#0F6E56; --teal-bg:#E1F5EE;
+
+    --radius:14px;
+    --shadow:0 1px 2px rgba(0,6,71,0.04), 0 6px 18px rgba(0,6,71,0.06);
+    --shadow-hover:0 4px 10px rgba(0,6,71,0.05), 0 10px 26px rgba(0,6,71,0.09);
+
+    --container:1180px;
+    --gap-sm: clamp(8px, 1vw, 12px);
+    --gap-md: clamp(12px, 1.6vw, 18px);
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+    font-size:clamp(15px, 0.35vw + 14.3px, 16px);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  body{padding:0 0 clamp(48px,8vw,90px);}
+  .wrap{max-width:var(--container);margin:0 auto;padding:0 clamp(16px,4vw,24px);}
+  img,svg{max-width:100%;}
+
+  .topbar{
+    background:var(--card);border-bottom:1px solid var(--line);
+    padding:clamp(14px,2vw,22px) 0;margin-bottom:4px;position:relative;
+  }
+  .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+  .topbar img{height:clamp(26px,4vw,34px);display:block;}
+  .topbar .doc-tag{
+    font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;
+    color:var(--blue-deep-tx);background:var(--blue-deep-bg);padding:6px 12px;border-radius:8px;
+  }
+
+  .masthead{text-align:center;padding:clamp(32px,7vw,56px) 0 8px;}
+  .masthead .eyebrow{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);font-weight:700;margin:0 0 12px;}
+  .masthead h1{font-size:clamp(24px, 3.4vw + 12px, 36px);font-weight:800;margin:0 0 14px;letter-spacing:-0.01em;line-height:1.15;}
+  .masthead p{font-size:clamp(14px, 0.4vw + 13px, 15.5px);color:var(--ink-soft);margin:0 auto;max-width:min(640px, 92%);line-height:1.65;}
+
+  .nav-pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:clamp(20px,4vw,32px) 0 clamp(36px,6vw,56px);padding:0 4px;}
+  .nav-pill{
+    font-size:12.5px;font-weight:600;color:#FFFFFF;
+    border:none;padding:8px 16px;border-radius:24px;cursor:pointer;
+    text-decoration:none;transition:transform .15s ease, box-shadow .15s ease;
+    box-shadow:0 2px 6px rgba(0,6,71,0.12);white-space:nowrap;
+  }
+  .nav-pill:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(0,6,71,0.18);}
+  .nav-pill:nth-child(1){background:var(--navy);}
+  .nav-pill:nth-child(2){background:var(--blue-deep);}
+  .nav-pill:nth-child(3){background:var(--blue-mid);}
+  .nav-pill:nth-child(4){background:#0399C9;}
+  .nav-pill:nth-child(5){background:var(--cyan);}
+  .nav-pill:nth-child(6){background:var(--cyan-light);color:#000647;}
+  .nav-pill:nth-child(7){background:var(--coral);}
+  .nav-pill:nth-child(8){background:var(--teal);}
+
+  section{margin-bottom:clamp(40px,7vw,64px);scroll-margin-top:20px;}
+  .section-head{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;flex-wrap:wrap;}
+  .section-num{
+    font-size:13px;font-weight:800;color:var(--cyan-tx);background:var(--cyan-bg);
+    width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .section-head h2{font-size:clamp(19px, 1vw + 15px, 23px);font-weight:700;margin:0;letter-spacing:-0.01em;line-height:1.25;}
+  .section-sub{font-size:clamp(13.5px, 0.25vw + 12.7px, 14.5px);color:var(--ink-soft);margin:0 0 26px;max-width:min(820px, 100%);line-height:1.7;}
+
+  .org-tree{display:flex;flex-direction:column;align-items:center;}
+  .tier-single{margin-bottom:6px;}
+  .connector{width:1px;background:var(--line-strong);}
+  .connector.h28{height:28px;}
+  .connector.h20{height:20px;}
+
+  .node{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:14px 22px;text-align:center;min-width:200px;
+  }
+  .node.root{border-top:3px solid var(--navy);padding:16px clamp(20px,4vw,30px);}
+  .node .node-title{font-size:14px;font-weight:700;margin:0;}
+  .node .node-sub{font-size:11.5px;color:var(--ink-soft);margin:3px 0 0;line-height:1.5;}
+
+  .dept-row{display:flex;gap:var(--gap-md);flex-wrap:wrap;justify-content:center;width:100%;margin-top:6px;}
+  .dept-card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+    padding:18px 20px;flex:1;min-width:220px;max-width:280px;transition:box-shadow .15s ease;
+  }
+  .dept-card:hover{box-shadow:var(--shadow-hover);}
+  .dept-card-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+  .dept-icon{width:28px;height:28px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;}
+  .dept-card-name{font-size:14px;font-weight:700;margin:0;}
+  .dept-card ul{margin:0;padding:0;list-style:none;}
+  .dept-card li{font-size:12px;color:var(--ink-soft);padding:5px 0;border-top:1px solid var(--line);line-height:1.5;}
+  .dept-card li:first-child{border-top:none;}
+
+  .role-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:var(--gap-md);}
+  .role-card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+    padding:clamp(16px,2.4vw,22px);transition:box-shadow .15s ease;min-width:0;
+  }
+  .role-card:hover{box-shadow:var(--shadow-hover);}
+  .role-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:4px;flex-wrap:wrap;}
+  .role-card-title{font-size:14.5px;font-weight:700;margin:0;line-height:1.35;}
+  .role-badge{font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:6px;flex-shrink:0;white-space:nowrap;}
+  .role-purpose{font-size:12.5px;color:var(--ink-soft);margin:6px 0 14px;line-height:1.6;}
+  .role-block-label{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 6px;}
+  .role-list{margin:0 0 14px;padding:0 0 0 16px;}
+  .role-list li{font-size:12px;color:var(--ink);line-height:1.6;margin-bottom:3px;overflow-wrap:break-word;}
+  .role-meta-row{display:flex;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;margin-top:4px;}
+  .role-meta{font-size:11px;min-width:0;}
+  .role-meta .k{color:var(--ink-faint);font-weight:600;display:block;margin-bottom:2px;}
+  .role-meta .v{color:var(--ink);font-weight:600;}
+
+  .dept-group{margin-bottom:40px;}
+  .dept-group-head{display:flex;align-items:center;gap:10px;margin:0 0 16px;}
+  .dept-group-bar{width:4px;height:22px;border-radius:2px;}
+  .dept-group-head h3{font-size:17px;font-weight:700;margin:0;}
+
+  .flow-wrap{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:clamp(18px,3vw,28px) clamp(14px,3vw,24px);}
+
+  .legend{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:0 0 22px;font-size:11.5px;color:var(--ink-soft);}
+  .legend span{display:inline-flex;align-items:center;gap:6px;}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex-shrink:0;}
+
+  /* ===== Tổ chức theo cấp (tier tree) ===== */
+  .tier-block{display:flex;flex-direction:column;align-items:center;}
+  .tier-blđ{background:var(--navy-bg);border:1px solid var(--navy);border-radius:14px;padding:14px clamp(20px,4vw,32px);text-align:center;box-shadow:var(--shadow);}
+  .tier-blđ .t-title{font-size:14.5px;font-weight:800;color:var(--navy);margin:0;}
+  .tier-blđ .t-sub{font-size:11px;color:var(--ink-soft);margin:3px 0 0;}
+
+  .tier-vline{width:1px;background:var(--line-strong);height:26px;}
+  .tier-vline.dashed{background:none;border-left:1.5px dashed var(--line-strong);width:0;}
+
+  .tier1-row{display:flex;gap:var(--gap-md);flex-wrap:wrap;justify-content:center;width:100%;margin-top:0;}
+  .tier1-col{display:flex;flex-direction:column;align-items:center;flex:1;min-width:230px;max-width:280px;}
+  .tier1-link-label{font-size:9.5px;font-weight:700;letter-spacing:.04em;color:var(--ink-faint);background:var(--bg);padding:1px 8px;margin-bottom:2px;border-radius:8px;}
+
+  .tier1-card{
+    width:100%;background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:14px 16px;text-align:center;
+    border-top:3px solid var(--line-strong);
+  }
+  .tier1-card .t1-name{font-size:14px;font-weight:800;margin:0;}
+  .tier1-card .t1-head{font-size:11px;color:var(--ink-soft);margin:3px 0 0;line-height:1.5;}
+
+  .tier2-branch{width:100%;display:flex;flex-direction:column;align-items:center;margin-top:14px;}
+  .tier2-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%;}
+  .mini-node{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;text-align:center;
+    box-shadow:0 1px 2px rgba(0,6,71,0.04);flex:1;min-width:118px;font-size:11.5px;font-weight:700;line-height:1.35;
+  }
+  .mini-node .mn-sub{display:block;font-size:10px;font-weight:500;color:var(--ink-soft);margin-top:2px;}
+
+  /* ===== Quy trình phối hợp (stepper) ===== */
+  .process-flow{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:0;row-gap:14px;}
+  .process-step{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);
+    padding:12px 14px;width:168px;text-align:center;display:flex;flex-direction:column;justify-content:center;
+  }
+  .process-step .ps-dept{font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin:0 0 4px;}
+  .process-step .ps-role{font-size:12.5px;font-weight:700;margin:0 0 3px;line-height:1.3;}
+  .process-step .ps-action{font-size:10.5px;color:var(--ink-soft);line-height:1.45;}
+  .process-arrow{display:flex;align-items:center;justify-content:center;width:30px;flex-shrink:0;color:var(--ink-faint);font-size:16px;}
+  .process-feedback{
+    margin:16px auto 0;max-width:640px;text-align:center;font-size:11.5px;color:var(--ink-soft);
+    background:var(--bg);border:1px dashed var(--line-strong);border-radius:10px;padding:10px 16px;
+  }
+
+  /* ===== Collapsible: phân quyền xử lý ===== */
+  details.pq{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-top:10px;overflow:hidden;}
+  details.pq summary{
+    cursor:pointer;padding:11px 16px;font-weight:700;font-size:12px;color:var(--navy);
+    list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;user-select:none;
+  }
+  details.pq summary::-webkit-details-marker{display:none;}
+  details.pq summary .pq-ico{
+    width:20px;height:20px;border-radius:50%;background:var(--navy-bg);color:var(--navy);
+    display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;transition:transform .15s ease;
+  }
+  details.pq[open] summary .pq-ico{transform:rotate(45deg);}
+  details.pq .pq-body{padding:2px 16px 16px;border-top:1px solid var(--line);}
+  .pq-row{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start;flex-wrap:wrap;}
+  .pq-row:first-child{border-top:none;}
+  .pq-tag{font-size:10px;font-weight:700;padding:3px 8px;border-radius:6px;white-space:nowrap;flex-shrink:0;min-width:112px;text-align:center;}
+  .pq-tag.ok{background:#E1F5EE;color:#0F6E56;}
+  .pq-tag.ask{background:#FBF1DD;color:#9A6A12;}
+  .pq-tag.now{background:#FBEAE3;color:#A14528;}
+  .pq-text{font-size:12px;color:var(--ink);line-height:1.55;flex:1;min-width:180px;}
+
+  .footer-note{
+    text-align:center;font-size:12px;color:var(--ink-faint);margin-top:60px;padding-top:24px;
+    border-top:1px solid var(--line);line-height:1.6;
+  }
+
+  @media (max-width:680px){
+    .dept-row{flex-direction:column;align-items:stretch;}
+    .dept-card{max-width:none;}
+    .role-grid{grid-template-columns:1fr;}
+    .tier1-row{flex-direction:column;align-items:stretch;}
+    .tier1-col{max-width:none;}
+    .process-step{width:100%;max-width:280px;}
+    .process-arrow{width:100%;transform:rotate(90deg);padding:2px 0;}
+  }
+  @media (max-width:420px){
+    .nav-pill{padding:7px 12px;font-size:12px;}
+    .role-card{padding:14px;}
+  }
+
+  /* ===== Quy chế xử lý vi phạm & Khung phạt ===== */
+  .vp-note{background:var(--card);border:1px dashed var(--line-strong);border-radius:10px;padding:12px 16px;font-size:12.5px;color:var(--ink-soft);line-height:1.65;margin-bottom:20px;}
+  .vp-note b{color:var(--ink);}
+
+  details.vp{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow);}
+  details.vp summary{cursor:pointer;padding:13px 18px;font-weight:700;font-size:13.5px;color:var(--ink);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;user-select:none;}
+  details.vp summary::-webkit-details-marker{display:none;}
+  details.vp summary .vp-ico{width:22px;height:22px;border-radius:50%;background:var(--navy-bg);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;transition:transform .15s ease;}
+  details.vp[open] summary .vp-ico{transform:rotate(45deg);}
+  details.vp .vp-body{padding:6px 18px 18px;border-top:1px solid var(--line);overflow-x:auto;}
+
+  table.vp-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:12px;min-width:620px;}
+  table.vp-table th{background:var(--bg);color:var(--ink-soft);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;text-align:left;padding:8px 10px;border-bottom:2px solid var(--line-strong);white-space:nowrap;}
+  table.vp-table td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.55;}
+  table.vp-table tr:last-child td{border-bottom:none;}
+  table.vp-table td.vp-behavior{font-weight:700;color:var(--ink);min-width:150px;}
+  table.vp-table .vp-desc{display:block;font-weight:400;font-style:italic;color:var(--ink-faint);font-size:11px;margin-top:2px;}
+
+  .vp-badge{display:inline-block;font-size:9.5px;font-weight:700;padding:3px 9px;border-radius:6px;white-space:nowrap;}
+  .vp-badge.nhe{background:#E1F5EE;color:#0F6E56;}
+  .vp-badge.tb{background:#FBF1DD;color:#9A6A12;}
+  .vp-badge.nang{background:#FBEAE3;color:#A14528;}
+  .vp-badge.rn{background:#F6D3DE;color:#8C1D40;}
+
+  .dept-group-note{font-size:11.5px;color:var(--ink-faint);margin:-6px 0 10px;line-height:1.6;}
+
+  @media (max-width:680px){
+    table.vp-table{min-width:560px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <img src="data:image/png;base64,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" alt="Aviatek">
+    <span class="doc-tag">Playbook nội bộ</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="masthead">
+    <p class="eyebrow">Tài liệu tra cứu nội bộ</p>
+    <h1>Cấu trúc tổ chức &amp; vai trò công việc</h1>
+    <p>Tài liệu mô tả chức năng, nhiệm vụ của từng vị trí trong công ty theo vai trò — không gắn với cá nhân cụ thể, để mọi người tra cứu hiểu rõ công việc của mình và của các bộ phận liên quan, bất kể nhân sự thay đổi.</p>
+  </div>
+
+  <div class="nav-pills">
+    <a class="nav-pill" href="#tongquan">Tổng quan cấu trúc</a>
+    <a class="nav-pill" href="#marketing">Phòng Marketing</a>
+    <a class="nav-pill" href="#kinhdoanh">Phòng Kinh doanh</a>
+    <a class="nav-pill" href="#ketoan">Kế toán - Hành chính - Nhân sự</a>
+    <a class="nav-pill" href="#cungung">Kho vận</a>
+    <a class="nav-pill" href="#quytrinh">Quy trình phối hợp</a>
+    <a class="nav-pill" href="#quyche">Quy chế xử lý vi phạm</a>
+    <a class="nav-pill" href="#khungphat">Khung phạt theo bộ phận</a>
+  </div>
+
+  <section id="tongquan">
+    <div class="section-head"><span class="section-num">1</span><h2>Tổng quan cấu trúc</h2></div>
+    <p class="section-sub">Bốn phòng/bộ phận chính, cùng báo cáo lên Ban lãnh đạo. Phòng Marcom được tách thành Marketing (thuần truyền thông - thương hiệu, bao gồm cả khuyến mại) và chuyển bộ phận vận hành gian hàng về Kinh doanh, để mỗi phòng tập trung đúng chuyên môn: Marketing làm nội dung/hình ảnh/khuyến mại, Kinh doanh chịu trách nhiệm doanh số trên mọi kênh (TMĐT lẫn truyền thống). Kế toán - Hành chính mở rộng thêm chức năng Nhân sự; Chuỗi cung ứng đổi tên thành Kho vận, bổ sung chức năng xây dựng kế hoạch nhập hàng.</p>
+
+    <div class="org-tree">
+      <div class="tier-single">
+        <div class="node root">
+          <p class="node-title">Ban lãnh đạo</p>
+          <p class="node-sub">Quyết định chiến lược, phê duyệt ngân sách, đánh giá hiệu quả tổng thể</p>
+        </div>
+      </div>
+      <div class="connector h28"></div>
+      <div class="dept-row">
+        <div class="dept-card" style="border-top:3px solid var(--blue-deep)">
+          <div class="dept-card-head">
+            <div class="dept-icon" style="background:var(--blue-deep-bg);color:var(--blue-deep-tx)">M</div>
+            <p class="dept-card-name">Marketing</p>
+          </div>
+          <ul>
+            <li>Quản lý (điều phối vận hành chung phòng Marketing)</li>
+            <li>Truyền thông thương hiệu và sản phẩm</li>
+            <li>Thiết kế</li>
+            <li>Video editor</li>
+            <li>Quảng cáo / Ads</li>
+            <li>Hoạt động khuyến mại (CTKM, voucher, flash sale)</li>
+          </ul>
+        </div>
+        <div class="dept-card" style="border-top:3px solid var(--coral)">
+          <div class="dept-card-head">
+            <div class="dept-icon" style="background:var(--coral-bg);color:var(--coral)">K</div>
+            <p class="dept-card-name">Kinh doanh</p>
+          </div>
+          <ul>
+            <li>Nhân viên kinh doanh TMĐT (Shopee, TikTok Shop)</li>
+            <li>Phát triển kênh bán hàng truyền thống (GT)</li>
+            <li>Chăm sóc &amp; mở rộng khách hàng đối tác</li>
+          </ul>
+        </div>
+        <div class="dept-card" style="border-top:3px solid var(--amber)">
+          <div class="dept-card-head">
+            <div class="dept-icon" style="background:var(--amber-bg);color:var(--amber)">T</div>
+            <p class="dept-card-name">Kế toán - Hành chính - Nhân sự</p>
+          </div>
+          <ul>
+            <li>Kế toán tổng hợp toàn công ty</li>
+            <li>Hành chính &amp; vận hành đơn hàng chi nhánh</li>
+            <li>Nhân sự: tuyển dụng &amp; quản lý nhân sự</li>
+          </ul>
+        </div>
+        <div class="dept-card" style="border-top:3px solid var(--teal)">
+          <div class="dept-card-head">
+            <div class="dept-icon" style="background:var(--teal-bg);color:var(--teal)">K</div>
+            <p class="dept-card-name">Kho vận</p>
+          </div>
+          <ul>
+            <li>Quản lý kho từng chi nhánh</li>
+            <li>Đóng gói &amp; điều phối giao hàng</li>
+            <li>Xây dựng kế hoạch nhập hàng</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <section id="marketing">
+    <div class="section-head"><span class="section-num">2</span><h2>Phòng Marketing</h2></div>
+    <p class="section-sub">Phụ trách toàn bộ hoạt động truyền thông, marketing thương hiệu và khuyến mại: truyền thông thương hiệu/sản phẩm, quản lý vận hành chung, quảng cáo/ads, thiết kế, video editor, livestream. Các bộ phận phối hợp theo một chuỗi: quản lý điều phối chung (bao gồm kế hoạch khuyến mại) → sản xuất nội dung (truyền thông/thiết kế/video) → quảng cáo, sau đó bàn giao thành phẩm cho Nhân viên kinh doanh TMĐT (phòng Kinh doanh) để đăng bán.</p>
+
+    <div class="role-grid">
+
+      <div class="role-card" style="border-top:3px solid var(--blue-deep)">
+        <div class="role-card-head">
+          <p class="role-card-title">Quản lý</p>
+          <span class="role-badge" style="background:var(--blue-deep-bg);color:var(--blue-deep-tx)">Định hướng</span>
+        </div>
+        <p class="role-purpose">Quản lý toàn bộ hoạt động vận hành của phòng Marketing, đặt chiến lược tổng thể cho hoạt động bán hàng trên các sàn, kiểm soát hiệu quả ngân sách quảng cáo, hoạt động khuyến mại và doanh số toàn phòng.</p>
+        <p class="role-block-label">Nhiệm vụ chính</p>
+        <ul class="role-list">
+          <li>Quản lý các hoạt động vận hành chung của phòng Marketing: truyền thông, khuyến mại, quảng cáo/ads, production (thiết kế, video) và vận hành hệ thống livestream</li>
+          <li>Xây dựng kế hoạch bán hàng theo quý/tháng cho toàn bộ các kênh sàn TMĐT</li>
+          <li>Phân bổ ngân sách quảng cáo theo từng kênh, theo dõi hiệu quả ROAS</li>
+          <li>Hoạt động khuyến mại: lên kế hoạch voucher, flash sale, CTKM theo tháng, đối chiếu với lịch campaign từng sàn (Shopee, TikTok) và phê duyệt trước khi triển khai</li>
+          <li>Thiết lập chỉ tiêu (KPI) cho các bộ phận trong phòng dựa trên giá trị kinh doanh thực tế</li>
+          <li>Báo cáo kết quả kinh doanh định kỳ cho Ban lãnh đạo</li>
+        </ul>
+        <p class="role-block-label">Dữ liệu cần theo dõi</p>
+        <ul class="role-list">
+          <li>GMV, CR%, Traffic, ROAS theo tuần/tháng, so sánh MoM và với mục tiêu</li>
+          <li>Lịch voucher/CTKM sắp hết hạn (cảnh báo khi còn ≤3 ngày)</li>
+          <li>Merchandising &amp; Commercial Plan tuần tới (duyệt trước thứ 5 hàng tuần)</li>
+        </ul>
+        <div class="role-meta-row">
+          <div class="role-meta"><span class="k">Báo cáo cho</span><span class="v">Ban lãnh đạo</span></div>
+          <div class="role-meta"><span class="k">Nhận đầu vào từ</span><span class="v">Phòng Marketing, Phòng Kinh doanh, Livestreamers, Đối tác quảng cáo thuê ngoài</span></div>
+        </div>
+      </div>
+
+      <div class="role-card" style="border-top:3px solid var(--blue-mid)">
+        <div class="role-card-head">
+          <p class="role-card-title">Truyền thông thương hiệu và sản phẩm</p>
+          <span class="role-badge" style="background:var(--blue-mid-bg);color:var(--blue-mid-tx)">Sản xuất</span>
+        </div>
+        <p class="role-purpose">Xây dựng và triển khai nội dung truyền thông thương hiệu, sản phẩm trên các kênh đa nền tảng, kể cả sự kiện tại điểm bán.</p>
+        <p class="role-block-label">Nhiệm vụ chính</p>
+        <ul class="role-list">
+          <li>Xây dựng kế hoạch tổng thể và nội dung truyền thông thương hiệu trên các kênh đa nền tảng</li>
+          <li>Xây dựng kế hoạch và nội dung truyền thông sản phẩm, triển khai trên các kênh social media và kênh truyền thống</li>
+          <li>Định hướng các tuyến thông điệp hiển thị trên các kênh, theo dõi xu hướng nội dung, đề xuất concept phù hợp ngành hàng</li>
+          <li>Booking KOL/KOC</li>
+          <li>Tổ chức sự kiện truyền thông, các sự kiện tại điểm bán</li>
+        </ul>
+        <p class="role-block-label">Dữ liệu cần theo dõi</p>
+        <ul class="role-list">
+          <li>Content plan tuần tới, nộp trước 17h thứ 5 để Quản lý kịp duyệt</li>
+          <li>Hiệu quả bài đã đăng: view, reach, tương tác, click, share — cảnh báo nếu reach giảm &gt;30% so tuần trước</li>
+          <li>Tốc độ phản hồi comment/inbox (mục tiêu trong 2 giờ)</li>
+        </ul>
+        <details class="pq">
+          <summary>Xem phân quyền xử lý <span class="pq-ico">+</span></summary>
+          <div class="pq-body">
+            <div class="pq-row">
+              <span class="pq-tag ok">Tự xử lý</span>
+              <span class="pq-text">Đăng bài theo content plan đã duyệt; sửa lỗi nhỏ (chính tả, emoji) sau khi đăng</span>
+            </div>
+            <div class="pq-row">
+              <span class="pq-tag ask">Cần hỏi trước</span>
+              <span class="pq-text">Đổi thông điệp chính/CTA/giá trong bài đã đăng; đăng nội dung ngoài content plan đã duyệt</span>
+            </div>
+            <div class="pq-row">
+              <span class="pq-tag now">Báo ngay</span>
+              <span class="pq-text">Claim mới về công dụng/thành phần sản phẩm; nội dung bị report/vi phạm chính sách sàn — không tự xóa bài</span>
+            </div>
+          </div>
+        </details>
+        <div class="role-meta-row">
+          <div class="role-meta"><span class="k">Báo cáo cho</span><span class="v">Quản lý</span></div>
+          <div class="role-meta"><span class="k">Phối hợp với</span><span class="v">Thiết kế, Video editor, Phòng Kinh doanh, KOL/KOC hoặc đối tác quảng cáo thuê ngoài</span></div>
+        </div>
+      </div>
+
+      <div class="role-card" style="border-top:3px solid var(--blue-mid)">
+        <div class="role-card-head">
+          <p class="role-card-title">Thiết kế</p>
+          <span class="role-badge" style="background:var(--blue-mid-bg);color:var(--blue-mid-tx)">Sản xuất</span>
+        </div>
+        <p class="role-purpose">Thiết kế, quản lý hệ thống nhận diện thương hiệu và các ấn phẩm phục vụ cả kênh online lẫn offline của công ty.</p>
+        <p class="role-block-label">Nhiệm vụ chính</p>
+        <ul class="role-list">
+          <li>Thiết kế, quản lý hệ thống nhận diện thương hiệu của công ty</li>
+          <li>Thiết kế các ấn phẩm quảng cáo trên kênh digital marketing (sàn TMĐT, Website, Fanpage, Youtube...) như banner flash, popup, email template, giao diện website/ứng dụng</li>
+          <li>Thiết kế các ấn phẩm in ấn (tem phụ, tờ rơi, brochure, poster, banner...) và các vật phẩm sử dụng trong ngày lễ, sự kiện (backdrop, giấy mời, standee, bảng biển...)</li>
+          <li>Thiết kế các ấn phẩm cho chương trình khuyến mãi, flash sale</li>
+        </ul>
+        <p class="role-block-label">Dữ liệu cần theo dõi</p>
+        <ul class="role-list">
+          <li>Phiên bản logo/brand guideline mới nhất (lấy từ thư mục Brand Assets, không dùng nguồn ngoài)</li>
+          <li>Chuẩn kỹ thuật từng sàn/kênh: kích thước ảnh, tỷ lệ, safe zone hiển thị mobile</li>
+          <li>Naming convention &amp; cấu trúc thư mục lưu file khi bàn giao</li>
+        </ul>
+        <details class="pq">
+          <summary>Xem phân quyền xử lý <span class="pq-ico">+</span></summary>
+          <div class="pq-body">
+            <div class="pq-row">
+              <span class="pq-tag ok">Tự xử lý</span>
+              <span class="pq-text">Xuất file theo brief đã duyệt đầy đủ; chỉnh layout/màu sắc nhỏ không ảnh hưởng thông tin</span>
+            </div>
+            <div class="pq-row">
+              <span class="pq-tag ask">Cần hỏi trước</span>
+              <span class="pq-text">Đổi text thông tin sản phẩm/claim công dụng trên visual; dùng hình ảnh người thật (KOL/model)</span>
+            </div>
+            <div class="pq-row">
+              <span class="pq-tag now">Báo ngay</span>
+              <span class="pq-text">Visual đã publish phát hiện sai thông tin sản phẩm — báo rõ sai ở đâu, chờ chỉ đạo xử lý</span>
+            </div>
+          </div>
+        </details>
+        <div class="role-meta-row">
+          <div class="role-meta"><span class="k">Báo cáo cho</span><span class="v">Quản lý</span></div>
+          <div class="role-meta"><span class="k">Phối hợp với</span><span class="v">Truyền thông thương hiệu và sản phẩm, Phòng Kinh doanh (Vận hành sàn TMĐT + Nhân viên kinh doanh)</span></div>
+        </div>
+      </div>
+
+      <div class="role-card" style="border-top:3px solid var(--blue-mid)">
+        <div class="role-card-head">
+          <p class="role-card-title">Video editor</p>
+          <span class="role-badge" style="background:var(--blue-mid-bg);color:var(--blue-mid-tx)">Sản xuất</span>
+        </div>
+        <p class="role-purpose">Sản xuất video ngắn (kể cả bằng công nghệ AI) phục vụ nội dung bán hàng trên các sàn.</p>
+        <p class="role-block-label">Nhiệm vụ chính</p>
+        <ul class="role-list">
+          <li>Dựng video theo kịch bản/brief nhận từ Truyền thông thương hiệu và sản phẩm</li>
+          <li>Biên tập video đúng chuẩn định dạng từng sàn (thời lượng, tỷ lệ khung hình)</li>
+          <li>Chỉnh sửa video theo phản hồi trong thời gian quy định</li>
+          <li>Bàn giao file đúng chuẩn đặt tên, lưu trữ theo quy định chung</li>
+        </ul>
+        <p class="role-block-label">Dữ liệu cần theo dõi</p>
+        <ul class="role-list">
+          <li>Số lượng video nộp/ngày theo lịch (sáng/chiều/tối), lý do nếu thiếu</li>
+          <li>Spec kỹ thuật video theo từng nền tảng (tỷ lệ khung hình, độ phân giải, dung lượng)</li>
+          <li>Bản quyền nhạc nền thương mại đã sử dụng</li>
+        </ul>
+        <div class="role-meta-row">
+          <div class="role-meta"><span class="k">Báo cáo cho</span><span class="v">Truyền thông thương hiệu và sản phẩm / Quản lý</span></div>
+          <div class="role-meta"><span class="k">Phối hợp với</span><span class="v">Truyền thông thương hiệu và sản phẩm, Phòng Kinh doanh (Vận hành sàn TMĐT + Nhân viên kinh doanh)</span></div>
+        </div>
+      </div>
+
+      <div class="role-card" style="border-top:3px solid var(--cyan)">
+        <div class="role-card-head">
+          <p class="role-card-title">Quảng cáo / Ads</p>
+          <span class="role-badge" style="background:var(--cyan-bg);color:var(--cyan-tx)">Tăng trưởng</span>
+        </div>
+        <p class="role-purpose">Vận hành và tối ưu ngân sách quảng cáo trên các sàn TMĐT, đảm bảo hiệu quả chi phí trên doanh số tạo ra.</p>
+        <p class="role-block-label">Nhiệm vụ chính</p>
+        <ul class="role-list">
+          <li>Lên kế hoạch và triển khai chiến dịch quảng cáo theo từng kênh, từng sản phẩm</li>
+          <li>Theo dõi hiệu quả ROAS hàng ngày, điều chỉnh ngân sách kịp thời</li>
+          <li>Báo cáo hiệu quả quảng cáo định kỳ cho Quản lý</li>
+          <li>Đề xuất tối ưu khi phát hiện kênh/chiến dịch kém hiệu quả</li>
+        </ul>
+        <p class="role-block-label">Dữ liệu cần theo dõi</p>
+        <ul class="role-list">
+          <li>ACOS/ROAS hàng ngày — cảnh báo khi ACOS tăng &gt;15% so với 7 ngày trước</li>
+          <li>Chi phí thực tế vs ngân sách duyệt — tự điều chỉnh tối đa ±10%, vượt mức phải hỏi trước</li>
+          <li>Trạng thái tài khoản quảng cáo (hạn chế/vi phạm chính sách) — báo ngay, không tự kháng cáo</li>
+        </ul>
+        <details class="pq">
+          <summary>Xem phân quyền xử lý <span class="pq-ico">+</span></summary>
+          <div class="pq-body">
+            <div class="pq-row">
+              <span class="pq-tag ok">Tự xử lý</span>
+              <span class="pq-text">Bật/tắt chiến dịch theo lịch đã duyệt; điều chỉnh ngân sách ±10% so mức duyệt (ghi log)</span>
+            </div>
+            <div class="pq-row">
+              <span class="pq-tag ask">Cần hỏi trước</span>
+              <span class="pq-text">Điều chỉnh ngân sách &gt;10% hoặc thêm ngân sách mới; lên chiến dịch mới hoàn toàn (SP mới/kênh mới)</span>
+            </div>
+            <div class="pq-row">
+              <span class="pq-tag now">Báo ngay</span>
+              <span class="pq-text">Tài khoản ads bị hạn chế/vi phạm; thêm claim sức khỏe mới vào creative — phải qua QL &amp; pháp lý duyệt trước</span>
+            </div>
+          </div>
+        </details>
+        <div class="role-meta-row">
+          <div class="role-meta"><span class="k">Báo cáo cho</span><span class="v">Quản lý</span></div>
+          <div class="role-meta"><span class="k">Phối hợp với</span><span class="v">Nhân viên kinh doanh TMĐT (Kinh doanh)</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+    <section id="kinhdoanh">
+    <div class="section-head"><span class="section-num">3</span><h2>Phòng Kinh doanh</h2></div>
+    <p class="section-sub">Phụ trách toàn bộ hoạt động bán hàng và doanh số, trên cả hai kênh: TMĐT (Nhân viên kinh doanh TMĐT — tiếp nhận thành phẩm truyền thông từ Marketing) và kênh truyền thống (GT, do Nhân viên kinh doanh phụ trách) — khách hàng đối tác, đại lý. Cả hai bộ phận online và offline đều đặt dưới sự chỉ đạo trực tiếp của Giám đốc Kinh doanh.</p>
+
+    <div class="role-grid">
+      <div class="role-card" style="border-top:3px solid var(--coral)">
+        <div class="role-card-head">
+          <p class="role-card-title">Giám đốc Kinh doanh</p>
+          <span class="role-badge" style="background:var(--coral-bg);color:var(--coral)">Quản lý</span>
+        </div>
+        <p class="role-purpose">Chịu trách nhiệm chung về doanh số toàn phòng trên cả kênh TMĐT và kênh truyền thống, định hướng phát triển khách hàng đối tác. Trực tiếp chỉ đạo cả hai bộ phận online (TMĐT) và offline (GT).</p>
+        <p class="role-block-label">Nhiệm vụ chính</p>
+        <ul class="role-list">
+          <li>Định hướng chiến lược phát triển kênh GT và mục tiêu doanh số kênh TMĐT theo từng giai đoạn</li>
+          <li>Phê duyệt chính sách giá, khuyến mãi cho đối tác và trên sàn</li>
+          <li>Phê duyệt các tình huống rủi ro cao vượt thẩm quyền nhân viên (điều chỉnh giá, chiến dịch mới, xử lý vi phạm chính sách sàn)</li>
+          <li>Theo dõi và đánh giá hiệu quả kinh doanh của cả hai kênh định kỳ</li>
+          <li>Báo cáo kết quả cho Ban lãnh đạo</li>
+        </ul>
+        <div class="role-meta-row">
+          <div class="role-meta"><span class="k">Báo cáo cho</span><span class="v">Ban lãnh đạo</span></div>
+          <div class="role-meta"><span class="k">Chỉ đạo trực tiếp</span><span class="v">Nhân viên kinh doanh TMĐT, Nhân viên kinh doanh (GT)</span></div>
+        </div>
+      </div>
+
+      <div class="role-card" style="border-top:3px solid var(--coral)">
+        <div class="role-card-head">
+          <p class="role-card-title">Nhân viên kinh doanh TMĐT</p>
+          <span class="role-badge" style="background:var(--coral-bg);color:var(--coral)">Thực thi</span>
+        </div>
+        <p class="role-purpose">Quản lý và phát triển gian hàng TMĐT, vận hành trực tiếp gian hàng trên các sàn TMĐT (Shopee, TikTok Shop, Lazada, Facebook, website bán hàng...) theo phê duyệt của Giám đốc Kinh doanh, đảm bảo gian hàng hoạt động ổn định và gia tăng doanh số.</p>
+        <p class="role-block-label">Nhiệm vụ chính</p>
+        <ul class="role-list">
+          <li>Quản lý và phát triển gian hàng TMĐT, gia tăng doanh số bán hàng trên các sàn</li>
+          <li>Quản lý listing sản phẩm: hình ảnh, mô tả, giá bán theo tồn kho thực tế</li>
+          <li>Lên kế hoạch và triển khai flash sale, mã giảm giá theo lịch sàn</li>
+          <li>Theo dõi đánh giá sản phẩm, chăm sóc khách hàng và xử lý khiếu nại trong 24 giờ</li>
+          <li>Báo cáo doanh số và tồn kho cần bổ sung theo tuần</li>
+        </ul>
+        <p class="role-block-label">Dữ liệu cần theo dõi (theo dõi hàng ngày)</p>
+        <ul class="role-list">
+          <li>GMV, đơn hàng, tỉ lệ hủy (&gt;5%), tỉ lệ giao thất bại (&gt;3%) — cảnh báo và báo Giám đốc Kinh doanh khi vượt ngưỡng</li>
+          <li>Tồn kho SKU chủ lực (&lt;15 ngày bán → tạo phiếu nhập ngay)</li>
+          <li>Response rate đánh giá/tin nhắn khách hàng (mục tiêu ≥90%)</li>
+          <li>Cảnh cáo/vi phạm chính sách sàn — báo ngay, không tự xử lý</li>
+        </ul>
+        <details class="pq">
+          <summary>Xem phân quyền xử lý <span class="pq-ico">+</span></summary>
+          <div class="pq-body">
+            <div class="pq-row">
+              <span class="pq-tag ok">Tự xử lý</span>
+              <span class="pq-text">Reply review 4–5 sao, cập nhật ảnh sản phẩm đã duyệt sẵn, bật/tắt chiến dịch quảng cáo theo lịch đã duyệt</span>
+            </div>
+            <div class="pq-row">
+              <span class="pq-tag ask">Cần hỏi trước</span>
+              <span class="pq-text">Reply review 1–3 sao/khiếu nại, đổi tiêu đề/mô tả/từ khóa listing, điều chỉnh giá, khiếu nại hoàn hàng &gt;500k, tải giấy phép/chứng nhận sản phẩm lên sàn</span>
+            </div>
+            <div class="pq-row">
+              <span class="pq-tag now">Báo ngay</span>
+              <span class="pq-text">Gian hàng bị cảnh cáo/vi phạm chính sách sàn — chụp màn hình, báo Giám đốc Kinh doanh ngay, không tự kháng cáo</span>
+            </div>
+          </div>
+        </details>
+        <div class="role-meta-row">
+          <div class="role-meta"><span class="k">Báo cáo cho</span><span class="v">Giám đốc Kinh doanh</span></div>
+          <div class="role-meta"><span class="k">Nhận nội dung từ</span><span class="v">Marketing</span></div>
+          <div class="role-meta"><span class="k">Phối hợp với</span><span class="v">Kho vận, Kế toán, Admin</span></div>
+        </div>
+      </div>
+
+      <div class="role-card" style="border-top:3px solid var(--coral)">
+        <div class="role-card-head">
+          <p class="role-card-title">Nhân viên kinh doanh</p>
+          <span class="role-badge" style="background:var(--coral-bg);color:var(--coral)">Thực thi</span>
+        </div>
+        <p class="role-purpose">Chăm sóc và phát triển khách hàng đối tác trong khu vực/ngành hàng được phân công (kênh GT).</p>
+        <p class="role-block-label">Nhiệm vụ chính</p>
+        <ul class="role-list">
+          <li>Chăm sóc khách hàng đối tác hiện có, duy trì quan hệ hợp tác</li>
+          <li>Tìm kiếm, phát triển khách hàng mới phù hợp với năng lực cung ứng</li>
+          <li>Theo dõi đơn hàng, phối hợp Kho vận để giao hàng đúng hạn</li>
+          <li>Báo cáo doanh số và tình hình thị trường định kỳ</li>
+        </ul>
+        <p class="role-block-label">Dữ liệu cần theo dõi</p>
+        <ul class="role-list">
+          <li>Doanh số theo khách hàng/khu vực, công nợ phải thu theo đối tác</li>
+          <li>Đơn hàng đang chờ xử lý/giao, tỉ lệ giao đúng hạn</li>
+        </ul>
+        <div class="role-meta-row">
+          <div class="role-meta"><span class="k">Báo cáo cho</span><span class="v">Giám đốc Kinh doanh</span></div>
+          <div class="role-meta"><span class="k">Phối hợp với</span><span class="v">Kho vận, Kế toán, Admin</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ketoan">
+    <div class="section-head"><span class="section-num">4</span><h2>Phòng Kế toán - Hành chính - Nhân sự</h2></div>
+    <p class="section-sub">Quản lý số liệu tài chính toàn công ty, xử lý vận hành hành chính tại từng chi nhánh, và phụ trách toàn bộ hoạt động nhân sự (tuyển dụng, quản lý nhân sự) cho công ty.</p>
+
+    <div class="role-grid">
+      <div class="role-card" style="border-top:3px solid var(--amber)">
+        <div class="role-card-head">
+          <p class="role-card-title">Kế toán trưởng</p>
+          <span class="role-badge" style="background:var(--amber-bg);color:var(--amber)">Quản lý</span>
+        </div>
+        <p class="role-purpose">Chịu trách nhiệm cao nhất về tính chính xác và tuân thủ pháp luật của toàn bộ số liệu tài chính – kế toán công ty.</p>
+        <p class="role-block-label">Nhiệm vụ chính</p>
+        <ul class="role-list">
+          <li>Tổ chức, điều hành công tác kế toán toàn công ty theo quy định pháp luật</li>
+          <li>Kiểm soát, phê duyệt báo cáo tài chính và báo cáo thuế định kỳ</li>
+          <li>Giám sát, đối chiếu số liệu giữa các chi nhánh</li>
+          <li>Tham mưu Ban lãnh đạo về tình hình tài chính, dòng tiền</li>
+        </ul>
+        <div class="role-meta-row">
+          <div class="role-meta"><span class="k">Báo cáo cho</span><span class="v">Ban lãnh đạo</span></div>
+          <div class="role-meta"><span class="k">Nhận số liệu từ</span><span class="v">Kế toán tổng hợp, Admin chi nhánh</span></div>
+        </div>
+      </div>
+
+      <div class="role-card" style="border-top:3px solid var(--amber)">
+        <div class="role-card-head">
+          <p class="role-card-title">Kế toán tổng hợp</p>
+          <span class="role-badge" style="background:var(--amber-bg);color:var(--amber)">Thực thi</span>
+        </div>
+        <p class="role-purpose">Thực hiện và tổng hợp toàn bộ nghiệp vụ kế toán phát sinh, đảm bảo hạch toán đầy đủ và đúng hạn.</p>
+        <p class="role-block-label">Nhiệm vụ chính</p>
+        <ul class="role-list">
+          <li>Hạch toán các nghiệp vụ: thu, chi, doanh thu, chi phí, công nợ</li>
+          <li>Tổng hợp số liệu bán hàng từ các kênh, đối chiếu với báo cáo từ Admin chi nhánh</li>
+          <li>Lập báo cáo tài chính, báo cáo thuế theo hướng dẫn Kế toán trưởng</li>
+          <li>Theo dõi công nợ phải thu, phải trả</li>
+          <li>Rà soát hợp đồng, hồ sơ thanh toán</li>
+        </ul>
+        <div class="role-meta-row">
+          <div class="role-meta"><span class="k">Báo cáo cho</span><span class="v">Kế toán trưởng</span></div>
+        </div>
+      </div>
+
+      <div class="role-card" style="border-top:3px solid var(--amber)">
+        <div class="role-card-head">
+          <p class="role-card-title">Admin chi nhánh</p>
+          <span class="role-badge" style="background:var(--amber-bg);color:var(--amber)">Thực thi</span>
+        </div>
+        <p class="role-purpose">Điều phối đơn hàng, hạch toán ban đầu và xử lý công việc hành chính tại chi nhánh.</p>
+        <p class="role-block-label">Nhiệm vụ chính</p>
+        <ul class="role-list">
+          <li>Xác nhận đơn hàng hàng ngày, đồng bộ với Kho vận để đóng gói đúng hạn</li>
+          <li>Nhập liệu doanh thu, chiết khấu, hoàn hàng vào hệ thống theo ngày</li>
+          <li>Đối chiếu số liệu sàn với hệ thống kế toán cuối tuần</li>
+          <li>Quản lý hồ sơ xuất nhập hàng, hỗ trợ thủ tục hành chính nội bộ chi nhánh</li>
+        </ul>
+        <div class="role-meta-row">
+          <div class="role-meta"><span class="k">Báo cáo cho</span><span class="v">Kế toán trưởng</span></div>
+          <div class="role-meta"><span class="k">Phối hợp tại chi nhánh</span><span class="v">Phòng Kinh doanh, Kho vận</span></div>
+        </div>
+      </div>
+
+      <div class="role-card" style="border-top:3px solid var(--amber)">
+        <div class="role-card-head">
+          <p class="role-card-title">Nhân sự</p>
+          <span class="role-badge" style="background:var(--amber-bg);color:var(--amber)">Thực thi</span>
+        </div>
+        <p class="role-purpose">Phụ trách tuyển dụng và quản lý nhân sự cho toàn công ty, đảm bảo bộ máy nhân sự đủ số lượng và đúng năng lực theo nhu cầu từng phòng ban.</p>
+        <p class="role-block-label">Nhiệm vụ chính</p>
+        <ul class="role-list">
+          <li>Tuyển dụng: tiếp nhận nhu cầu nhân sự từ các phòng ban, đăng tuyển, sàng lọc, phỏng vấn, đề xuất ứng viên</li>
+          <li>Quản lý nhân sự: hồ sơ, hợp đồng lao động, chấm công, tính lương phối hợp với Kế toán</li>
+          <li>Theo dõi thời gian thử việc, đánh giá định kỳ, đề xuất khen thưởng/kỷ luật</li>
+          <li>Xây dựng và cập nhật quy chế, nội quy lao động</li>
+        </ul>
+        <p class="role-block-label">Dữ liệu cần theo dõi</p>
+        <ul class="role-list">
+          <li>Nhu cầu tuyển dụng theo phòng ban, tiến độ tuyển (số ứng viên/vòng phỏng vấn/thời gian tuyển trung bình)</li>
+          <li>Hồ sơ nhân sự, hạn hợp đồng lao động sắp hết hạn</li>
+          <li>Bảng chấm công, ngày phép còn lại theo nhân viên</li>
+        </ul>
+        <div class="role-meta-row">
+          <div class="role-meta"><span class="k">Báo cáo cho</span><span class="v">Ban lãnh đạo</span></div>
+          <div class="role-meta"><span class="k">Phối hợp với</span><span class="v">Kế toán trưởng, các trưởng phòng ban</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cungung">
+    <div class="section-head"><span class="section-num">5</span><h2>Kho vận</h2></div>
+    <p class="section-sub">Quản lý kho hàng, điều phối giao nhận tại từng chi nhánh và xây dựng kế hoạch nhập hàng, đảm bảo hàng hóa lưu thông đúng hạn cho cả kênh TMĐT và kênh truyền thống.</p>
+
+    <div class="role-grid">
+      <div class="role-card" style="border-top:3px solid var(--teal)">
+        <div class="role-card-head">
+          <p class="role-card-title">Thủ kho / Kho vận</p>
+          <span class="role-badge" style="background:var(--teal-bg);color:var(--teal)">Thực thi</span>
+        </div>
+        <p class="role-purpose">Quản lý kho hàng tại chi nhánh, đóng gói đơn hàng, điều phối giao nhận và xây dựng kế hoạch nhập hàng.</p>
+        <p class="role-block-label">Nhiệm vụ chính</p>
+        <ul class="role-list">
+          <li>Nhận hàng nhập kho, kiểm đếm, đối chiếu phiếu nhập</li>
+          <li>Đóng gói đơn hàng theo tiêu chuẩn từng kênh, bàn giao đúng khung giờ vận chuyển</li>
+          <li>Kiểm tra tồn kho thực tế theo tuần, báo cáo sản phẩm sắp hết hàng</li>
+          <li>Điều phối giao hàng đến đối tác kênh truyền thống (GT) khi có lệnh xuất</li>
+          <li>Sắp xếp kho theo nguyên tắc FIFO, kiểm kê định kỳ</li>
+          <li>Xây dựng kế hoạch nhập hàng: dựa trên tồn kho hiện tại, tốc độ bán (velocity) và dự báo nhu cầu từ Kinh doanh/Marketing, đề xuất số lượng và thời điểm nhập</li>
+        </ul>
+        <p class="role-block-label">Dữ liệu cần theo dõi</p>
+        <ul class="role-list">
+          <li>Số ngày tồn kho theo SKU (cảnh báo khi &lt;15-20 ngày bán) và velocity bán hàng 14 ngày gần nhất</li>
+          <li>Đối soát tồn kho thực tế vs hệ thống hàng tháng (chênh lệch &gt;2% phải tìm nguyên nhân)</li>
+          <li>Hạn sử dụng/số lô hàng (đặc biệt với ngành dược phẩm)</li>
+        </ul>
+        <div class="role-meta-row">
+          <div class="role-meta"><span class="k">Báo cáo cho</span><span class="v">Trưởng bộ phận Kho vận</span></div>
+          <div class="role-meta"><span class="k">Phối hợp với</span><span class="v">Nhân viên kinh doanh TMĐT, Nhân viên kinh doanh, Admin chi nhánh</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  
+
+  
+
+    <section id="quytrinh">
+    <div class="section-head"><span class="section-num">6</span><h2>Quy trình phối hợp giữa các vị trí</h2></div>
+    <p class="section-sub">Sơ đồ chia làm hai lớp: <strong>(1) Cấp bậc tổ chức</strong> — Ban lãnh đạo chỉ đạo trực tiếp 4 phòng ban, mỗi phòng có các vị trí thực thi bên dưới; trong đó Kinh doanh do Giám đốc Kinh doanh phụ trách, báo cáo thẳng lên Ban lãnh đạo (nhãn "GĐKD" trên đường báo cáo). <strong>(2) Quy trình phối hợp</strong> — dòng chảy công việc thực tế giữa các phòng, từ sản xuất nội dung đến khi số liệu về tới Ban lãnh đạo.</p>
+
+    <div class="legend">
+      <span><span class="dot" style="background:var(--navy)"></span>Ban lãnh đạo</span>
+      <span><span class="dot" style="background:var(--blue-deep)"></span>Marketing</span>
+      <span><span class="dot" style="background:var(--coral)"></span>Kinh doanh</span>
+      <span><span class="dot" style="background:var(--amber)"></span>Kế toán - Hành chính - Nhân sự</span>
+      <span><span class="dot" style="background:var(--teal)"></span>Kho vận</span>
+    </div>
+
+    <div class="flow-wrap">
+      <p class="role-block-label" style="text-align:center;margin-bottom:14px;">1 · Cấp bậc tổ chức</p>
+      <div class="tier-block">
+        <div class="tier-blđ">
+          <p class="t-title">Ban lãnh đạo</p>
+          <p class="t-sub">Chỉ đạo &amp; phê duyệt chiến lược toàn công ty</p>
+        </div>
+        <div class="tier-vline"></div>
+
+        <div class="tier1-row">
+
+          <div class="tier1-col">
+            <span class="tier1-link-label">Quản lý</span>
+            <div class="tier1-card" style="border-top-color:var(--blue-deep)">
+              <p class="t1-name" style="color:var(--blue-deep-tx)">Marketing</p>
+              <p class="t1-head">Quản lý điều phối vận hành &amp; khuyến mại</p>
+            </div>
+            <div class="tier2-branch">
+              <div class="tier-vline" style="height:16px;"></div>
+              <div class="tier2-row">
+                <div class="mini-node" style="border-top:2px solid var(--blue-mid)">Truyền thông TH&amp;SP</div>
+                <div class="mini-node" style="border-top:2px solid var(--blue-mid)">Thiết kế</div>
+                <div class="mini-node" style="border-top:2px solid var(--blue-mid)">Video editor</div>
+                <div class="mini-node" style="border-top:2px solid var(--cyan)">Ads</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tier1-col">
+            <span class="tier1-link-label">GĐKD</span>
+            <div class="tier1-card" style="border-top-color:var(--coral)">
+              <p class="t1-name" style="color:var(--coral)">Kinh doanh</p>
+              <p class="t1-head">Giám đốc Kinh doanh — báo cáo trực tiếp Ban lãnh đạo</p>
+            </div>
+            <div class="tier2-branch">
+              <div class="tier-vline" style="height:16px;"></div>
+              <div class="tier2-row">
+                <div class="mini-node" style="border-top:2px solid var(--coral)">Nhân viên kinh doanh TMĐT<span class="mn-sub">Online</span></div>
+                <div class="mini-node" style="border-top:2px solid var(--coral)">Nhân viên kinh doanh<span class="mn-sub">Offline · GT</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tier1-col">
+            <span class="tier1-link-label">Kế toán trưởng</span>
+            <div class="tier1-card" style="border-top-color:var(--amber)">
+              <p class="t1-name" style="color:var(--amber)">Kế toán - HC - Nhân sự</p>
+              <p class="t1-head">Kế toán trưởng phụ trách chung</p>
+            </div>
+            <div class="tier2-branch">
+              <div class="tier-vline" style="height:16px;"></div>
+              <div class="tier2-row">
+                <div class="mini-node" style="border-top:2px solid var(--amber)">Kế toán tổng hợp</div>
+                <div class="mini-node" style="border-top:2px solid var(--amber)">Admin chi nhánh</div>
+                <div class="mini-node" style="border-top:2px solid var(--amber)">Nhân sự</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tier1-col">
+            <span class="tier1-link-label">Kho vận</span>
+            <div class="tier1-card" style="border-top-color:var(--teal)">
+              <p class="t1-name" style="color:var(--teal)">Kho vận</p>
+              <p class="t1-head">Thủ kho / Kho vận phụ trách</p>
+            </div>
+            <div class="tier2-branch">
+              <div class="tier-vline" style="height:16px;"></div>
+              <div class="tier2-row">
+                <div class="mini-node" style="border-top:2px solid var(--teal)">Đóng gói · Giao nhận<span class="mn-sub">Kế hoạch nhập hàng</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <p class="role-block-label" style="text-align:center;margin:34px 0 14px;">2 · Quy trình phối hợp (dòng chảy công việc)</p>
+      <div class="process-flow">
+        <div class="process-step" style="border-top:3px solid var(--blue-deep)">
+          <p class="ps-dept" style="color:var(--blue-deep-tx)">Marketing</p>
+          <p class="ps-role">Bàn giao nội dung</p>
+          <p class="ps-action">Hình ảnh, video, ngân sách ads đã duyệt</p>
+        </div>
+        <div class="process-arrow">→</div>
+        <div class="process-step" style="border-top:3px solid var(--coral)">
+          <p class="ps-dept" style="color:var(--coral)">Kinh doanh</p>
+          <p class="ps-role">Tạo đơn</p>
+          <p class="ps-action">Đăng bán TMĐT / chốt đơn đối tác GT</p>
+        </div>
+        <div class="process-arrow">→</div>
+        <div class="process-step" style="border-top:3px solid var(--amber)">
+          <p class="ps-dept" style="color:var(--amber)">Kế toán - HC - NS</p>
+          <p class="ps-role">Admin chi nhánh</p>
+          <p class="ps-action">Xác nhận đơn, hạch toán ban đầu</p>
+        </div>
+        <div class="process-arrow">→</div>
+        <div class="process-step" style="border-top:3px solid var(--teal)">
+          <p class="ps-dept" style="color:var(--teal)">Kho vận</p>
+          <p class="ps-role">Đóng gói &amp; giao hàng</p>
+          <p class="ps-action">Cả hai kênh TMĐT và GT</p>
+        </div>
+        <div class="process-arrow">→</div>
+        <div class="process-step" style="border-top:3px solid var(--amber)">
+          <p class="ps-dept" style="color:var(--amber)">Kế toán - HC - NS</p>
+          <p class="ps-role">Kế toán tổng hợp</p>
+          <p class="ps-action">Đối chiếu, tổng hợp số liệu</p>
+        </div>
+        <div class="process-arrow">→</div>
+        <div class="process-step" style="border-top:3px solid var(--navy)">
+          <p class="ps-dept" style="color:var(--navy)">Ban lãnh đạo</p>
+          <p class="ps-role">Nhận báo cáo</p>
+          <p class="ps-action">Qua Kế toán trưởng, ra quyết định</p>
+        </div>
+      </div>
+      <p class="process-feedback">↺ Vòng phản hồi: khi tồn kho sắp hết, <strong>Kho vận</strong> báo trực tiếp ngược lại cho <strong>Kinh doanh</strong> (cả online &amp; offline) và <strong>Admin chi nhánh</strong> cùng lúc, không chờ đến chu kỳ báo cáo.</p>
+    </div>
+
+    <div class="role-grid" style="margin-top:24px;">
+      <div class="role-card" style="border-top:3px solid var(--navy)">
+        <div class="role-card-head"><p class="role-card-title">Nguyên tắc bàn giao việc</p></div>
+        <p class="role-block-label">Chỉ đạo từ Ban lãnh đạo</p>
+        <ul class="role-list">
+          <li>Ban lãnh đạo chỉ đạo trực tiếp 4 phòng ban; riêng Kinh doanh do Giám đốc Kinh doanh trực tiếp báo cáo (xem nhãn "GĐKD" trong sơ đồ)</li>
+          <li>Giám đốc Kinh doanh chỉ đạo song song cả hai bộ phận Nhân viên kinh doanh TMĐT (online) và Nhân viên kinh doanh (offline, GT) — không có cấp trung gian giữa hai bộ phận này</li>
+        </ul>
+        <p class="role-block-label">Trong nội bộ Marketing</p>
+        <ul class="role-list">
+          <li>Content/Thiết kế nhận brief từ Quản lý hoặc theo yêu cầu chỉnh sửa từ Nhân viên kinh doanh TMĐT (Kinh doanh), có deadline rõ ràng</li>
+          <li>Video editor chỉ bắt đầu dựng khi đã có kịch bản/hình ảnh được duyệt</li>
+          <li>Marketing bàn giao toàn bộ nội dung (hình ảnh, video) cho Nhân viên kinh doanh TMĐT trước khi đăng bán — Marketing không trực tiếp vận hành gian hàng</li>
+        </ul>
+        <p class="role-block-label">Giữa các phòng</p>
+        <ul class="role-list">
+          <li>Nhân viên kinh doanh TMĐT / Nhân viên kinh doanh (cùng thuộc Kinh doanh, cùng báo cáo Giám đốc Kinh doanh) tạo đơn → Kế toán/Admin chi nhánh xác nhận → Kho vận đóng gói/giao hàng</li>
+          <li>Mọi số liệu bán hàng (TMĐT &amp; GT) đều phải được Kế toán/Admin chi nhánh đối chiếu trước khi chuyển Kế toán tổng hợp</li>
+          <li>Kế toán trưởng tổng hợp và báo cáo định kỳ lên Ban lãnh đạo, khép kín vòng chỉ đạo — thực thi — báo cáo</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="quyche">
+    <div class="section-head"><span class="section-num">7</span><h2>Quy chế xử lý vi phạm kỷ luật lao động</h2></div>
+    <p class="section-sub">Áp dụng thống nhất toàn Công ty (mọi phòng ban, mọi chi nhánh) từ ngày <strong>01/08/2026</strong>. Các mức tiền dưới đây trừ vào Thưởng chuyên cần/KPI (thu nhập biến đổi) — không trừ vào lương cơ bản, đúng quy định Điều 127 Bộ luật Lao động 2019. Với lỗi nghiệp vụ đặc thù của Kinh doanh và Kho vận, xem thêm <a href="#khungphat" style="color:var(--blue-deep-tx);font-weight:600;text-decoration:none;">Mục 8 — Khung phạt theo bộ phận</a>.</p>
+
+    <div class="vp-note">
+      <b>Căn cứ pháp lý:</b> Bộ luật Lao động số 45/2019/QH14 (Điều 5, 6, 36, 102, 118, 122–129); Nghị định 145/2020/NĐ-CP; Nghị định 12/2022/NĐ-CP; Nội quy lao động và Quy chế lương, thưởng của Công ty TNHH Aviatek.<br><br>
+      <b>Nguyên tắc áp dụng:</b> Không phạt tiền/cắt lương cơ bản thay kỷ luật lao động — các mức tiền dưới đây chỉ trừ vào Thưởng chuyên cần/KPI. Mọi vi phạm cần có bằng chứng cụ thể trước khi xử lý, được lập biên bản hoặc thông báo qua các phương tiện giao tiếp nội bộ (email/app). Số lần vi phạm tính theo tháng dương lịch; hồ sơ vi phạm được lưu để xét tái phạm. Các hình thức phạt được miễn trừ trong "trường hợp bất khả kháng" theo quy định pháp luật. Vi phạm đủ điều kiện kỷ luật chính thức (khiển trách/kéo dài nâng lương/cách chức/sa thải) áp dụng đúng trình tự Điều 122 BLLĐ, có sự tham gia và giải trình của người lao động.
+    </div>
+
+    <details class="vp" open>
+      <summary>A. Thời gian làm việc &amp; chuyên cần <span class="vp-ico">+</span></summary>
+      <div class="vp-body">
+        <table class="vp-table">
+          <thead><tr><th>Hành vi</th><th>Lần 1</th><th>Lần 2</th><th>Lần 3</th><th>Lần 4+ / Nghiêm trọng</th></tr></thead>
+          <tbody>
+            <tr><td class="vp-behavior">Đi trễ / về sớm<span class="vp-desc">Không xin phép trước.</span></td><td>Nhắc nhở</td><td>Trừ 20.000đ</td><td>Trừ 50.000đ + Biên bản</td><td>Trừ 100.000đ + mất thưởng chuyên cần tháng</td></tr>
+            <tr><td class="vp-behavior">Nghỉ không báo trước<span class="vp-desc">Báo dưới 4 giờ trước ca làm.</span></td><td>Trừ 50.000đ + Biên bản/Thông báo</td><td>Trừ 100.000đ + mất thưởng chuyên cần</td><td>Khiển trách chính thức</td><td>Xem xét chấm dứt HĐLĐ (Điều 36, 125 BLLĐ)</td></tr>
+            <tr><td class="vp-behavior">Nghỉ không phép nguyên ngày<span class="vp-desc">Không lý do chính đáng.</span></td><td>Trừ 100.000đ + nghỉ không lương + Biên bản/Thông báo</td><td>Khiển trách chính thức</td><td>Xem xét chấm dứt HĐLĐ/sa thải (Điều 36, 125 BLLĐ)</td><td>—</td></tr>
+            <tr><td class="vp-behavior">Dùng điện thoại/MXH quá mức trong giờ làm<span class="vp-desc">Việc riêng, không phục vụ công việc.</span></td><td>Nhắc nhở</td><td>Trừ 20.000đ</td><td>Trừ 50.000đ + Biên bản</td><td>Trừ 100.000đ + khiển trách</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="vp">
+      <summary>B. Trung thực &amp; tuân thủ <span class="vp-ico">+</span></summary>
+      <div class="vp-body">
+        <table class="vp-table">
+          <thead><tr><th>Hành vi</th><th>Lần 1</th><th>Lần 2</th><th>Lần 3</th><th>Lần 4+ / Nghiêm trọng</th></tr></thead>
+          <tbody>
+            <tr><td class="vp-behavior">Gian lận chấm công<span class="vp-desc">Chấm hộ, sửa dữ liệu chấm công.</span></td><td>Biên bản/Thông báo + khiển trách chính thức + trừ toàn bộ thưởng tháng</td><td>Kéo dài nâng lương 6 tháng / cách chức</td><td>Sa thải (Điều 125.1 BLLĐ)</td><td>—</td></tr>
+            <tr><td class="vp-behavior">Khai khống chi phí, hóa đơn, hoàn ứng<span class="vp-desc">Kê khai sai thực tế phát sinh.</span></td><td>Biên bản/Thông báo + hoàn trả chênh lệch + trừ 300.000đ</td><td>Khiển trách chính thức</td><td>Sa thải; xem xét trách nhiệm dân sự/hình sự nếu giá trị lớn</td><td>—</td></tr>
+            <tr><td class="vp-behavior">Báo cáo sai số liệu kinh doanh<span class="vp-desc">Doanh số, tồn kho, KPI không đúng thực tế.</span></td><td>Trừ 100.000đ + Biên bản/Thông báo</td><td>Trừ 200.000đ + khiển trách</td><td>Cách chức/sa thải tùy mức ảnh hưởng</td><td>—</td></tr>
+            <tr><td class="vp-behavior">Nhận hoa hồng/quà biếu không thông báo<span class="vp-desc">Từ NCC/khách hàng, xung đột lợi ích.</span></td><td>Biên bản/Thông báo + nộp lại giá trị nhận + trừ 300.000đ</td><td>Khiển trách chính thức</td><td>Cách chức/sa thải nếu gây thiệt hại</td><td>—</td></tr>
+            <tr><td class="vp-behavior">Kinh doanh riêng cạnh tranh, không khai báo<span class="vp-desc">Ảnh hưởng công việc chính, vi phạm cam kết.</span></td><td>Nhắc nhở + cam kết chấm dứt</td><td>Khiển trách chính thức</td><td>Sa thải nếu tiếp tục vi phạm</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="vp">
+      <summary>C. Quy trình &amp; chất lượng công việc <span class="vp-ico">+</span></summary>
+      <div class="vp-body">
+        <table class="vp-table">
+          <thead><tr><th>Hành vi</th><th>Lần 1</th><th>Lần 2</th><th>Lần 3</th><th>Lần 4+ / Nghiêm trọng</th></tr></thead>
+          <tbody>
+            <tr><td class="vp-behavior">Không tuân thủ SOP – mức nhẹ<span class="vp-desc">Chưa ảnh hưởng khách hàng/tài chính.</span></td><td>Nhắc nhở</td><td>Trừ 20.000đ</td><td>Trừ 50.000đ + Biên bản</td><td>Trừ 100.000đ + xem xét khiển trách</td></tr>
+            <tr><td class="vp-behavior">Không tuân thủ SOP – gây hậu quả<span class="vp-desc">KH khiếu nại, sai đơn hàng, chậm tiến độ.</span></td><td>Trừ 100.000đ + Biên bản/Thông báo</td><td>Trừ 200.000đ</td><td>Trừ 300.000đ + khiển trách/cách chức</td><td>Xem xét bồi thường thiệt hại (Điều 129 BLLĐ)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="vp">
+      <summary>D. Tài sản &amp; bảo mật thông tin <span class="vp-ico">+</span></summary>
+      <div class="vp-body">
+        <table class="vp-table">
+          <thead><tr><th>Hành vi</th><th>Lần 1</th><th>Lần 2</th><th>Lần 3</th><th>Lần 4+ / Nghiêm trọng</th></tr></thead>
+          <tbody>
+            <tr><td class="vp-behavior">Dùng tài sản/tài khoản công ty sai mục đích<span class="vp-desc">Việc cá nhân, kinh doanh riêng.</span></td><td>Nhắc nhở</td><td>Trừ 50.000đ</td><td>Trừ 100.000đ + Biên bản</td><td>Trục lợi cá nhân: xem xét kỷ luật/bồi thường</td></tr>
+            <tr><td class="vp-behavior">Làm hư hỏng, thất thoát tài sản do bất cẩn<span class="vp-desc">Thiết bị, hàng hóa, vật tư công ty.</span></td><td>Lập biên bản, xác định thiệt hại</td><td colspan="3">Bồi thường theo Điều 129 BLLĐ (khấu trừ ≤30% lương/tháng)</td></tr>
+            <tr><td class="vp-behavior">Vi phạm bảo mật thông tin, dữ liệu khách hàng<span class="vp-desc">Chia sẻ/sử dụng sai mục đích.</span></td><td>Trừ 100.000đ + đào tạo lại</td><td>Trừ 200.000đ + Biên bản</td><td>Khiển trách chính thức</td><td>Cố ý/gây thiệt hại: cách chức/sa thải</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="vp">
+      <summary>E. Tác phong, ứng xử &amp; môi trường làm việc <span class="vp-ico">+</span></summary>
+      <div class="vp-body">
+        <table class="vp-table">
+          <thead><tr><th>Hành vi</th><th>Lần 1</th><th>Lần 2</th><th>Lần 3</th><th>Lần 4+ / Nghiêm trọng</th></tr></thead>
+          <tbody>
+            <tr><td class="vp-behavior">Thái độ, giao tiếp không chuyên nghiệp<span class="vp-desc">Với khách hàng/đồng nghiệp.</span></td><td>Nhắc nhở</td><td>Trừ 20.000–50.000đ + Biên bản</td><td>Trừ 100.000đ + khiển trách</td><td>Tái diễn nhiều lần: cách chức/chấm dứt HĐLĐ</td></tr>
+            <tr><td class="vp-behavior">Vi phạm trang phục, tác phong nơi làm việc<span class="vp-desc">Không đúng quy định đồng phục/tác phong.</span></td><td>Nhắc nhở</td><td>Trừ 20.000đ</td><td>Trừ 50.000đ + Biên bản</td><td>—</td></tr>
+            <tr><td class="vp-behavior">Nói xấu công ty/đồng nghiệp trên MXH<span class="vp-desc">Phát ngôn ảnh hưởng hình ảnh công ty.</span></td><td>Biên bản/Thông báo + gỡ bài, xin lỗi</td><td>Trừ 100.000đ + khiển trách</td><td>Cách chức/sa thải nếu gây thiệt hại uy tín</td><td>—</td></tr>
+            <tr><td class="vp-behavior">Sử dụng chất kích thích trong giờ làm<span class="vp-desc">Say xỉn, mất kiểm soát tại nơi làm việc.</span></td><td>Biên bản + đình chỉ ca làm + trừ 100.000đ</td><td>Khiển trách chính thức</td><td>Cách chức/sa thải nếu tái diễn/gây nguy hiểm</td><td>—</td></tr>
+            <tr><td class="vp-behavior">Vi phạm an toàn lao động, PCCC<span class="vp-desc">Tại văn phòng/kho hàng.</span></td><td>Nhắc nhở + đào tạo lại</td><td>Trừ 100.000đ + Biên bản</td><td>Khiển trách/sa thải nếu gây nguy hiểm/thiệt hại</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="vp">
+      <summary>Quy trình xử lý &amp; Hiệu lực thi hành <span class="vp-ico">+</span></summary>
+      <div class="vp-body">
+        <p class="role-block-label" style="margin-top:12px;">Quy trình xử lý</p>
+        <ul class="role-list">
+          <li>Ghi nhận vi phạm bằng chứng cứ cụ thể (log hệ thống, hình ảnh, phản ánh khách hàng).</li>
+          <li>Lập Biên bản, có chữ ký người lao động (hoặc người làm chứng nếu từ chối ký).</li>
+          <li>Áp dụng mức trừ thưởng — thể hiện minh bạch trên bảng lương/thưởng hằng tháng.</li>
+          <li>Vi phạm đủ điều kiện kỷ luật chính thức: chuyển xử lý theo Điều 122 BLLĐ (thông báo, họp, quyết định bằng văn bản).</li>
+        </ul>
+        <p class="role-block-label" style="margin-top:16px;">Hiệu lực thi hành</p>
+        <p style="font-size:12.5px;color:var(--ink-soft);line-height:1.65;margin:0;">Quy chế có hiệu lực từ ngày <strong>01/08/2026</strong>, đính kèm Nội quy lao động và Quy chế lương thưởng của Công ty. Người lao động ký cam kết đã đọc, hiểu và tuân thủ trước ngày hiệu lực. (Quyết định số 05/2026/QĐ-AVT)</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="khungphat">
+    <div class="section-head"><span class="section-num">8</span><h2>Khung phạt chuyên biệt theo bộ phận</h2></div>
+    <p class="section-sub">Áp dụng bổ sung cho các lỗi nghiệp vụ đặc thù của từng bộ phận, ngoài Quy chế xử lý vi phạm chung ở <a href="#quyche" style="color:var(--blue-deep-tx);font-weight:600;text-decoration:none;">Mục 7</a>. Mức tiền trừ vào Thưởng KPI/Hoa hồng hàng tháng, không trừ trực tiếp vào lương cứng.</p>
+
+    <div class="dept-group">
+      <div class="dept-group-head"><span class="dept-group-bar" style="background:var(--coral)"></span><h3>Kinh doanh — Vận hành sàn TMĐT (Nội dung/Listing)</h3></div>
+      <p class="dept-group-note">Áp dụng cho Nhân viên kinh doanh TMĐT phụ trách gian hàng, listing sản phẩm và nội dung bán hàng trên sàn.</p>
+      <details class="vp" open>
+        <summary>Xem bảng mức phạt <span class="vp-ico">+</span></summary>
+        <div class="vp-body">
+          <table class="vp-table">
+            <thead><tr><th>Mô tả lỗi</th><th>Mức độ</th><th>Trừ lần đầu</th><th>Tái phạm (trong tháng)</th></tr></thead>
+            <tbody>
+              <tr><td class="vp-behavior">Đặt tên sản phẩm/combo không rõ ràng, gây nhầm lẫn</td><td><span class="vp-badge nhe">Nhẹ</span></td><td>100.000đ</td><td>200.000đ</td></tr>
+              <tr><td class="vp-behavior">Đăng ảnh sai nội dung, không đúng sản phẩm thực tế</td><td><span class="vp-badge tb">Trung bình</span></td><td>200.000đ</td><td>400.000đ</td></tr>
+              <tr><td class="vp-behavior">Viết sai mô tả: công dụng, thông số, xuất xứ</td><td><span class="vp-badge nang">Nặng</span></td><td>500.000đ</td><td>1.000.000đ</td></tr>
+              <tr><td class="vp-behavior">Viết sai/thổi phồng công dụng sản phẩm Dược phẩm/TPCN (Mộc Lâm)</td><td><span class="vp-badge rn">Rất nặng</span></td><td>1.000.000đ</td><td>2.000.000đ + xem xét kỷ luật/chấm dứt HĐLĐ</td></tr>
+              <tr><td class="vp-behavior">Để giá bán sai lệch so với bảng giá đã duyệt</td><td><span class="vp-badge tb">Trung bình</span></td><td>200.000đ</td><td>400.000đ</td></tr>
+              <tr><td class="vp-behavior">Dùng ảnh/logo vi phạm bản quyền, nhãn hiệu bên thứ ba</td><td><span class="vp-badge nang">Nặng</span></td><td>500.000đ</td><td>1.000.000đ</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+
+    <div class="dept-group">
+      <div class="dept-group-head"><span class="dept-group-bar" style="background:var(--coral)"></span><h3>Kinh doanh — Bán hàng đối tác (kênh truyền thống GT)</h3></div>
+      <p class="dept-group-note">Áp dụng cho Nhân viên kinh doanh phụ trách khách hàng, đại lý kênh GT. Khung phạt xây dựng theo cùng nguyên tắc và thang mức độ với bộ phận Vận hành sàn TMĐT ở trên — nội dung mới, đề xuất bổ sung, cần rà soát trước khi ban hành chính thức.</p>
+      <details class="vp">
+        <summary>Xem bảng mức phạt <span class="vp-ico">+</span></summary>
+        <div class="vp-body">
+          <table class="vp-table">
+            <thead><tr><th>Mô tả lỗi</th><th>Mức độ</th><th>Trừ lần đầu</th><th>Tái phạm (trong tháng)</th></tr></thead>
+            <tbody>
+              <tr><td class="vp-behavior">Chậm đối chiếu/xử lý đơn hàng, ảnh hưởng tiến độ giao hàng cho đối tác</td><td><span class="vp-badge nhe">Nhẹ</span></td><td>100.000đ</td><td>200.000đ</td></tr>
+              <tr><td class="vp-behavior">Báo giá, chiết khấu cho đối tác sai lệch so với bảng giá đã duyệt</td><td><span class="vp-badge tb">Trung bình</span></td><td>200.000đ</td><td>400.000đ</td></tr>
+              <tr><td class="vp-behavior">Cam kết chính sách, khuyến mãi với đối tác vượt thẩm quyền, chưa được phê duyệt</td><td><span class="vp-badge nang">Nặng</span></td><td>500.000đ</td><td>1.000.000đ</td></tr>
+              <tr><td class="vp-behavior">Tự ý thay đổi điều khoản hợp đồng/đơn hàng đối tác mà không qua phê duyệt</td><td><span class="vp-badge nang">Nặng</span></td><td>500.000đ</td><td>1.000.000đ</td></tr>
+              <tr><td class="vp-behavior">Báo cáo sai doanh số, công nợ hoặc tình hình khách hàng</td><td><span class="vp-badge nang">Nặng</span></td><td>500.000đ</td><td>1.000.000đ</td></tr>
+              <tr><td class="vp-behavior">Thu tiền/công nợ khách hàng không đúng quy trình, chậm nộp về Công ty</td><td><span class="vp-badge rn">Rất nặng</span></td><td>1.000.000đ</td><td>2.000.000đ + xem xét kỷ luật/chấm dứt HĐLĐ</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+
+    <div class="dept-group">
+      <div class="dept-group-head"><span class="dept-group-bar" style="background:var(--teal)"></span><h3>Kho vận — Đóng gói &amp; Giao nhận</h3></div>
+      <p class="dept-group-note">Áp dụng cho Thủ kho/Kho vận phụ trách đóng gói, quản lý tồn kho và điều phối giao hàng.</p>
+      <details class="vp">
+        <summary>Xem bảng mức phạt <span class="vp-ico">+</span></summary>
+        <div class="vp-body">
+          <table class="vp-table">
+            <thead><tr><th>Mô tả lỗi</th><th>Mức độ</th><th>Trừ lần đầu</th><th>Tái phạm (trong tháng)</th></tr></thead>
+            <tbody>
+              <tr><td class="vp-behavior">Đóng thiếu số lượng sản phẩm/quà tặng kèm</td><td><span class="vp-badge nhe">Nhẹ</span></td><td>100.000đ</td><td>200.000đ</td></tr>
+              <tr><td class="vp-behavior">Đóng sai sản phẩm so với đơn hàng</td><td><span class="vp-badge tb">Trung bình</span></td><td>200.000đ</td><td>400.000đ</td></tr>
+              <tr><td class="vp-behavior">Đóng gói hư hỏng do bất cẩn (thiếu chèn lót, thiếu tem vỡ)</td><td><span class="vp-badge tb">Trung bình</span></td><td>200.000đ</td><td>400.000đ</td></tr>
+              <tr><td class="vp-behavior">Làm hỏng/mất hàng tồn kho do bảo quản sai quy định</td><td><span class="vp-badge nang">Nặng</span></td><td>500.000đ</td><td>1.000.000đ</td></tr>
+              <tr><td class="vp-behavior">Giao hàng rỗng / gửi nhầm hoàn toàn địa chỉ, sản phẩm</td><td><span class="vp-badge rn">Rất nặng</span></td><td>1.000.000đ</td><td>2.000.000đ + xem xét kỷ luật/chấm dứt HĐLĐ</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <div class="footer-note">
+    Tài liệu nội bộ Aviatek — cập nhật khi có thay đổi về cơ cấu hoặc phạm vi công việc. Không gắn với cá nhân cụ thể.
+  </div>
+
+</div>
+</body>
+</html>
